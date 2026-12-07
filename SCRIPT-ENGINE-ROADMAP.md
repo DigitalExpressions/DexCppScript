@@ -1,8 +1,8 @@
-# Cross-platform C geometry scripting engine
+# DexScript roadmap
 
 ## Task, planned features, and end goal
 
-Build a fast C-based scripting engine that a native application can embed on Windows, Linux, and macOS. Scripts operate on large vertex, index, and mesh buffers through a portable C SDK. The engine compiles scripts to WebAssembly, runs them under Wasmtime, and exposes a small set of native geometry operations through registered imports.
+DexScript aims to be a fast C-based scripting engine that a native application can embed on Windows, Linux, and macOS. Scripts operate on large vertex, index, and mesh buffers through a portable C SDK. The engine compiles scripts to WebAssembly, runs them under Wasmtime, and exposes a small set of native geometry operations through registered imports.
 
 The planned features are a freestanding C library, 128-bit SIMD for vector and matrix math, checked buffer views, and an opt-in dialect with RAII, class-like methods, vector operators, local type inference, and range-based loops. Register native functions for batch work and app-owned resources. Keep small math helpers inside the script module.
 
@@ -35,7 +35,7 @@ Create a compiler base with both histories intact and establish regression tests
 - [x] Build MiniCC `ffbb8ebf` on Windows and run its Wasm output under Wasmtime. Verify ordinary geometry-style imports, 16-byte stack and global layout, scope cleanup, and a guest-linked `strlen`.
 - [x] Verify the shared ancestor `4597a962`. At these pins TinyCC is 138 commits ahead on its side and MiniCC has 35 unique commits on its side.
 - [x] Dry-run the initial Git merge in a temporary checkout. The five content conflicts are in `Makefile`, `lib/lib-arm64.c`, `lib/libtcc1.c`, `libtcc.h`, and `tcc.h`.
-- [x] Create and publish `compiler-base`. Merge commit [`c32dfa40`](https://github.com/Phaedraz/TinyCC-SIMD/commit/c32dfa405a6bf640c847171ccd31dee1d5265a2d) has original TinyCC `79ba9908` and MiniCC `ffbb8ebf` as its two parents.
+- [x] Create and publish `compiler-base`. Merge commit [`c32dfa40`](https://github.com/DigitalExpressions/DexScript/commit/c32dfa405a6bf640c847171ccd31dee1d5265a2d) has original TinyCC `79ba9908` and MiniCC `ffbb8ebf` as its two parents.
 - [ ] Open a PR for compiler integration when there is a destination branch ready to receive it.
 - [x] Add repeatable Windows, Linux, and macOS build jobs and run the upstream TinyCC and MiniCC Wasm regressions. See the platform results below.
 - [ ] Confirm licensing and packaging notices for the shipped compiler, runtime, and SDK dependencies.
@@ -50,8 +50,8 @@ The merge keeps TinyCC's current native target configuration, ARM cache-flush ru
 | Linux x86-64, Ubuntu under WSL | Passed `make test -k` with GCC 11.4 and Node 24.16.0 after building `tcc`, `libtcc1.a`, and `wasm32-tcc`. The Make test run included all 11 Wasm execution fixtures. |
 | Windows x86-64, local CMake/MSVC | Passed 22 of 22 CTest checks. The Windows batch build produced its backtrace helper and ran the Fibonacci sample both through `tcc -run` and as a linked executable. |
 | Wasmtime 48.0.11 on Windows and Linux x86-64 | All 11 runnable modules produced by the Windows build matched their expected results on both hosts. |
-| GitHub Actions on Windows x86-64, Linux x86-64, and Intel macOS | The upstream native suite passed on all three. CTest passed 22 checks on Windows and 23 each on Linux and Intel macOS, including all 12 Wasm checks on each. [Native results](https://github.com/Phaedraz/TinyCC-SIMD/actions/runs/47929683760) · [CMake and Wasm results](https://github.com/Phaedraz/TinyCC-SIMD/actions/runs/47929683686) |
-| GitHub Actions on Apple Silicon macOS | The native TinyCC suite passed on `1c48fb2e`. The later compiler changes are specific to the Windows batch build. The Apple Silicon CMake/Wasm job is queued. [Native job](https://github.com/Phaedraz/TinyCC-SIMD/actions/runs/47929090124/job/147012354166) · [CMake and Wasm job](https://github.com/Phaedraz/TinyCC-SIMD/actions/runs/47929683686/job/147014458449) |
+| GitHub Actions on Windows x86-64, Linux x86-64, and Intel macOS | The upstream native suite passed on all three. CTest passed 22 checks on Windows and 23 each on Linux and Intel macOS, including all 12 Wasm checks on each. [Native results](https://github.com/DigitalExpressions/DexScript/actions/runs/47929683760) · [CMake and Wasm results](https://github.com/DigitalExpressions/DexScript/actions/runs/47929683686) |
+| GitHub Actions on Apple Silicon macOS | The native TinyCC suite passed on `1c48fb2e`. The later compiler changes are specific to the Windows batch build. The Apple Silicon CMake/Wasm job was cancelled. [Native job](https://github.com/DigitalExpressions/DexScript/actions/runs/47929090124/job/147012354166) · [CMake and Wasm job](https://github.com/DigitalExpressions/DexScript/actions/runs/47929683686/job/147014458449) |
 
 ### Slice 1 · Ship one scalar geometry operation end to end
 
@@ -135,7 +135,7 @@ Use three remotes and two integration branches. This keeps update conflicts visi
 
 | Name | Role |
 | --- | --- |
-| `origin` | Project fork at [Phaedraz/TinyCC-SIMD](https://github.com/Phaedraz/TinyCC-SIMD) |
+| `origin` | Project fork at [DigitalExpressions/DexScript](https://github.com/DigitalExpressions/DexScript) |
 | `upstream` | [Canonical TinyCC](https://repo.or.cz/w/tinycc.git), tracking `mob` |
 | `minicc` | [Blosc MiniCC](https://github.com/Blosc/minicc), tracking `main` |
 | `compiler-base` | Both compiler histories plus the integration fixes needed to build and test them |

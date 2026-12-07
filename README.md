@@ -1,13 +1,14 @@
-# MiniCC
+# DexScript
 
-A small fork of the [Tiny C Compiler](https://repo.or.cz/w/tinycc.git) (TinyCC)
-trimmed down and extended to be **embedded inside other applications as a
-library**. It keeps TinyCC's defining trait — compile *and run* C code on the
-fly, in-process — and adds two things TinyCC lacks: a **wasm32 backend** and a
-proper **shared-library (`libtcc.so`/`.dylib`) build** driven by CMake.
+DexScript is a project to build an embeddable C scripting engine for geometry
+on Windows, Linux, and macOS. Its compiler combines the
+[Tiny C Compiler](https://repo.or.cz/w/tinycc.git) (TinyCC) with
+[MiniCC](https://github.com/Blosc/minicc), which adds a wasm32 backend and a
+CMake build for shared `libtcc`.
 
-> Status: **beta**. Used internally in python-blosc2; interfaces are
-> stabilizing but may still change.
+The current milestone is the compiler baseline. See the
+[DexScript roadmap](SCRIPT-ENGINE-ROADMAP.md) for planned Wasmtime embedding,
+SIMD geometry operations, and language extensions.
 
 ## What's different from TinyCC
 
