@@ -1,16 +1,20 @@
-# DexScript
+# DexCppScript
 
-DexScript is a project to build an embeddable C scripting engine for geometry
-on Windows, Linux, and macOS. Its compiler combines the
-[Tiny C Compiler](https://repo.or.cz/w/tinycc.git) (TinyCC) with
-[MiniCC](https://github.com/Blosc/minicc), which adds a wasm32 backend and a
-CMake build for shared `libtcc`.
+DexCppScript is a project to build an embeddable C++20 scripting engine for
+geometry on Windows, Linux, and macOS. The roadmap uses Clang and LLD to
+compile scripts to freestanding WebAssembly, Wasmtime to run them, and a small
+SDK for checked geometry buffers and 128-bit SIMD math.
 
-The current milestone is the compiler baseline. See the
-[DexScript roadmap](SCRIPT-ENGINE-ROADMAP.md) for planned Wasmtime embedding,
-SIMD geometry operations, and language extensions.
+See the [DexCppScript roadmap](SCRIPT-ENGINE-ROADMAP.md) for milestones and progress.
 
-## What's different from TinyCC
+## TinyCC/MiniCC alternate compiler
+
+This checkout contains the alternate compiler baseline on `compiler-base`.
+It combines the [Tiny C Compiler](https://repo.or.cz/w/tinycc.git) with
+[MiniCC](https://github.com/Blosc/minicc), including MiniCC's wasm32 backend
+and shared `libtcc` build. The build instructions below apply to this baseline.
+
+### What's different from TinyCC
 
 - **wasm32 backend.** Compile C straight to freestanding WebAssembly
   (`wasm32-unknown-unknown`, no WASI, no host OS runtime), aimed at numeric
@@ -30,7 +34,7 @@ Everything else is TinyCC: native code generation for i386, x86_64, arm, arm64
 and riscv64, the full C preprocessor, and `-run` to execute C without an
 explicit link step.
 
-## Building
+### Building the alternate compiler
 
 ```sh
 cmake -S . -B build
@@ -48,12 +52,12 @@ Useful options (all `ON` by default):
 
 Run the tests with `ctest --test-dir build`.
 
-## Using it as a library
+### Using the alternate compiler as a library
 
 Link against `libtcc` and drive it through `libtcc.h` — create a `TCCState`,
 set the output type, compile a string, and either relocate and call a symbol or
 `tcc_run()` it. See `tests/libtcc_api_test.c` for a minimal working example.
 
-## License
+### Alternate compiler license
 
 LGPL, same as TinyCC. See `COPYING` and `RELICENSING`.

@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 
-project(DexScript C ASM)
+project(DexCppScript C ASM)
 
 set(CMAKE_C_STANDARD 99)
 set(CMAKE_C_STANDARD_REQUIRED ON)
