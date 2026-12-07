@@ -97,6 +97,7 @@ if %T%==i386 set D=-DTCC_TARGET_PE -DTCC_TARGET_I386
 if %T%==x86_64 set D=-DTCC_TARGET_PE -DTCC_TARGET_X86_64
 if %T%==arm64 set D=-DTCC_TARGET_PE -DTCC_TARGET_ARM64
 if "%D%"=="" echo %SELF%: error: unknown target '%T%'&&exit /B 1
+set D=%D% -I..
 
 @if (%CC:~0,3%)==(gcc) set CC=%CC% -s -static
 @if (%BINDIR%)==() set BINDIR=%TCCDIR%
