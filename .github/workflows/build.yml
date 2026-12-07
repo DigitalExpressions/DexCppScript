@@ -2,7 +2,11 @@ name: build and test
 
 on:
   push:
-    branches: [ mob ]
+    branches: [mob, compiler-base, script-engine]
+    paths-ignore: [SCRIPT-ENGINE-ROADMAP.md, SIMD-FEASIBILITY.md]
+  pull_request:
+    branches: [compiler-base, script-engine]
+  workflow_dispatch:
 
 jobs:
   test-x86_64-linux:
@@ -44,6 +48,7 @@ jobs:
         call test-win32.bat all -k
 
   test-i386-win32:
+    if: github.event_name == 'workflow_dispatch' || github.ref_name == 'mob'
     runs-on: windows-2025
     timeout-minutes: 6
     steps:
@@ -58,6 +63,7 @@ jobs:
         call test-win32.bat -p c:\mingw32\bin all -k
 
   test-arm64-win32:
+    if: github.event_name == 'workflow_dispatch' || github.ref_name == 'mob'
     runs-on: windows-11-arm
     timeout-minutes: 6
     steps:
@@ -72,6 +78,7 @@ jobs:
         call test-win32.bat -c clang all -k
 
   test-armv7-linux:
+    if: github.event_name == 'workflow_dispatch' || github.ref_name == 'mob'
     runs-on: ubuntu-22.04
     timeout-minutes: 8
     steps:
@@ -90,6 +97,7 @@ jobs:
             ./configure && make && make test -k
 
   test-aarch64-linux:
+    if: github.event_name == 'workflow_dispatch' || github.ref_name == 'mob'
     runs-on: ubuntu-22.04
     timeout-minutes: 8
     steps:
@@ -108,6 +116,7 @@ jobs:
             ./configure && make && make test -k
 
   test-riscv64-linux:
+    if: github.event_name == 'workflow_dispatch' || github.ref_name == 'mob'
     runs-on: ubuntu-22.04
     timeout-minutes: 8
     steps:
@@ -136,6 +145,7 @@ jobs:
 #        ./configure && make && make test -k
 
   test-i386-linux:
+    if: github.event_name == 'workflow_dispatch' || github.ref_name == 'mob'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:

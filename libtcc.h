@@ -71,6 +71,10 @@ LIBTCCAPI int tcc_set_output_type(TCCState *s, int output_type);
 #define TCC_OUTPUT_OBJ      3 /* object file */
 #define TCC_OUTPUT_PREPROCESS 5 /* only preprocess */
 
+/* Set base address for wasm32 data/stack layout (default 1024).
+   Call before tcc_output_file(). Only meaningful for TCC_TARGET_WASM32. */
+LIBTCCAPI void tcc_set_wasm_data_base(TCCState *s, unsigned int base);
+
 /* equivalent to -Lpath option */
 LIBTCCAPI int tcc_add_library_path(TCCState *s, const char *pathname);
 
