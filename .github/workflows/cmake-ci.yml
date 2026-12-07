@@ -16,7 +16,8 @@ jobs:
       matrix:
         os:
           - ubuntu-latest
-          - macos-latest
+          - macos-15
+          - macos-15-intel
           - windows-latest
     env:
       BUILD_CONFIG: Release
